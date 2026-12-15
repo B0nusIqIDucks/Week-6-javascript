@@ -53,19 +53,41 @@ document.getElementById(`add`).addEventListener(`click`, function(e) {
     let post = document.createElement(`div`);
     post.setAttribute(`class`, `post`);
 
+    // I'm putting the checkboxes here
+    let checkbox = document.createElement(`input`);
+    checkbox.type = `checkbox`;
+    checkbox.className = `checkbox`;
+    checkbox.hidden = true;
+
     let p = document.createElement(`p`);
     p.textContent = document.querySelector(`textarea`).value;
 
     let time = document.createElement(`time`);
     time.textContent = new Date().toLocaleTimeString();
 
-    post.append(time, p);  // Appending multiple elements to the DOM at once, in sequential order.
+    post.append(checkbox, time, p);  // Appending multiple elements to the DOM at once, in sequential order.
 
     document.getElementById(`output`).append(post);
 
     savePosts();
 
 });
+
+/*week 6 starts here*/
+let deleteButton = document.getElementById(`delete`);
+let output = document.getElementById(`output`);
+let clearButton = document.getElementById(`all`);
+let checkboxes = document.querySelectorAll(`.checkbox`);
+deleteButton.addEventListener(`click`, function(e) {
+    if (checkboxes.style.display === `hidden` && clearButton.style.display === `hidden` && output.style.display === `hidden`) {
+        checkboxes.style.display = `block`;
+        clearButton.style.display = `block`;
+        output.style.display = `block`;
+    }
+
+});
+
+
 
 
 
